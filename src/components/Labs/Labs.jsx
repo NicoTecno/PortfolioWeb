@@ -13,7 +13,7 @@ export default function Labs({ onSelect }) {
 
   return (
     <section className="section" id="labs" style={{ background: "var(--bg-secondary)" }}>
-      <div className="section-bg-num">04</div>
+      <div className="section-bg-num">03</div>
       <div className="container">
         <div className="section-header fade-in-up" ref={ref}>
           <span className="section-num">03 — laboratorios</span>

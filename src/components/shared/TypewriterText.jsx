@@ -17,25 +17,19 @@ export default function TypewriterText() {
   useEffect(() => {
     const current = ROLES[roleIndex];
 
+    const finished = !deleting && charIndex === current.length;
+
     const timeout = setTimeout(() => {
-      if (!deleting) {
-        if (charIndex < current.length) {
-          setDisplayed(current.slice(0, charIndex + 1));
-          setCharIndex((i) => i + 1);
-        } else {
-          // Pause at end before deleting
-          setTimeout(() => setDeleting(true), 1800);
-        }
-      } else {
-        if (charIndex > 0) {
-          setDisplayed(current.slice(0, charIndex - 1));
-          setCharIndex((i) => i - 1);
-        } else {
-          setDeleting(false);
-          setRoleIndex((i) => (i + 1) % ROLES.length);
-        }
+      if (finished) return setDeleting(true);
+      if (deleting && charIndex === 0) {
+        setDeleting(false);
+        setRoleIndex((i) => (i + 1) % ROLES.length);
+        return;
       }
-    }, deleting ? 45 : 75);
+      const next = charIndex + (deleting ? -1 : 1);
+      setDisplayed(current.slice(0, next));
+      setCharIndex(next);
+    }, finished ? 1800 : deleting ? 45 : 75);
 
     return () => clearTimeout(timeout);
   }, [charIndex, deleting, roleIndex]);

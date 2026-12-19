@@ -10,7 +10,7 @@ export default function About() {
 
   return (
     <section className="section" id="about">
-      <div className="section-bg-num">02</div>
+      <div className="section-bg-num">01</div>
       <div className="container">
         <div className="section-header fade-in-up" ref={ref}>
           <span className="section-num">01 — sobre mí</span>

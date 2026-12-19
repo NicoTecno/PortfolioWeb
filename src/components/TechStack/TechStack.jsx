@@ -1,17 +1,20 @@
 import { useState } from "react";
 import { techGroups } from "../../data/techStack";
 import { useScrollReveal } from "../../hooks/useScrollReveal";
+import { useSmoothHeight } from "../../hooks/useSmoothHeight";
+import FilterRow from "../shared/FilterRow";
 
 const ALL = "Todo";
 
 export default function TechStack() {
   const [active, setActive] = useState(ALL);
   const ref = useScrollReveal();
+  const listRef = useSmoothHeight(active);
   const groups = active === ALL ? techGroups : techGroups.filter((g) => g.group === active);
 
   return (
     <section className="section" id="tech" style={{ background: "var(--bg-secondary)" }}>
-      <div className="section-bg-num">06</div>
+      <div className="section-bg-num">05</div>
       <div className="container">
         <div className="section-header fade-in-up" ref={ref}>
           <span className="section-num">05 — tecnologías y herramientas</span>
@@ -20,20 +23,17 @@ export default function TechStack() {
           </h2>
         </div>
 
-        <div className="projects-filters">
-          {[ALL, ...techGroups.map((g) => g.group)].map((name) => (
-            <button
-              key={name}
-              className={`filter-pill ${active === name ? "active" : ""}`}
-              aria-pressed={active === name}
-              onClick={() => setActive(name)}
-            >
-              <span>{name}</span>
-            </button>
-          ))}
-        </div>
+        <FilterRow
+          options={[ALL, ...techGroups.map((g) => g.group)]}
+          active={active}
+          onSelect={setActive}
+        />
 
-        {groups.map((group) => <TechGroup key={group.group} group={group} />)}
+        <div ref={listRef}>
+          <div key={active}>
+            {groups.map((group) => <TechGroup key={group.group} group={group} />)}
+          </div>
+        </div>
       </div>
     </section>
   );

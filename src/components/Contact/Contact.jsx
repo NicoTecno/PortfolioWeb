@@ -39,7 +39,7 @@ export default function Contact() {
 
   return (
     <section className="section" id="contact" style={{ background: "var(--bg-secondary)" }}>
-      <div className="section-bg-num">08</div>
+      <div className="section-bg-num">07</div>
       <div className="container">
         <div className="contact-inner">
           {/* Left */}

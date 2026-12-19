@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 
 const LINKS = [
@@ -15,19 +15,46 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
+  const [active, setActive] = useState(null);
+  const navRef = useRef(null);
+
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 40);
+      // La activa es la última sección que ya pasó el 40% de la pantalla
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      const passed = LINKS.filter(
+        ({ id }) => document.getElementById(id)?.getBoundingClientRect().top <= window.innerHeight * 0.4
+      );
+      setActive(atBottom ? LINKS.at(-1).id : passed.at(-1)?.id ?? null);
+    };
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // El menú móvil se cierra con Escape o tocando afuera
+  useEffect(() => {
+    if (!open) return;
+    const close = (e) => {
+      if (e.type === "keydown" ? e.key === "Escape" : !navRef.current.contains(e.target)) setOpen(false);
+    };
+    window.addEventListener("keydown", close);
+    window.addEventListener("pointerdown", close);
+    return () => {
+      window.removeEventListener("keydown", close);
+      window.removeEventListener("pointerdown", close);
+    };
+  }, [open]);
+
   const scrollTo = (id) => {
     setOpen(false);
+    window.history.replaceState(null, "", id === "hero" ? window.location.pathname : `#${id}`);
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
-    <nav className={`navbar ${scrolled || open ? "scrolled" : ""}`}>
+    <nav ref={navRef} className={`navbar ${scrolled || open ? "scrolled" : ""}`}>
       <div className="container navbar-inner">
         <a href="#hero" className="navbar-logo" onClick={(e) => { e.preventDefault(); scrollTo("hero"); }}>
           nico<span>.dev</span>
@@ -47,6 +74,8 @@ export default function Navbar() {
             <li key={id}>
               <a
                 href={`#${id}`}
+                className={active === id ? "active" : ""}
+                aria-current={active === id ? "location" : undefined}
                 onClick={(e) => {
                   e.preventDefault();
                   scrollTo(id);

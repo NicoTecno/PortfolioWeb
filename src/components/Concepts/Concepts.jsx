@@ -3,12 +3,15 @@ import { conceptGroups } from "../../data/concepts";
 import { projects } from "../../data/projects";
 import { useScrollReveal } from "../../hooks/useScrollReveal";
 import Flow from "../shared/Flow";
+import FilterRow from "../shared/FilterRow";
+import { useSmoothHeight } from "../../hooks/useSmoothHeight";
 
 export default function Concepts({ onSelect }) {
   const [groupId, setGroupId] = useState(conceptGroups[0].id);
   const [itemId, setItemId] = useState(conceptGroups[0].items[0].id);
   const ref = useScrollReveal();
   const bodyRef = useScrollReveal(0.05);
+  const layoutRef = useSmoothHeight(`${groupId}|${itemId}`);
 
   const group = conceptGroups.find((g) => g.id === groupId);
   const item = group.items.find((i) => i.id === itemId) ?? group.items[0];
@@ -21,7 +24,7 @@ export default function Concepts({ onSelect }) {
 
   return (
     <section className="section" id="concepts">
-      <div className="section-bg-num">05</div>
+      <div className="section-bg-num">04</div>
       <div className="container">
         <div className="section-header fade-in-up" ref={ref}>
           <span className="section-num">04 — arquitecturas y conceptos</span>
@@ -33,19 +36,13 @@ export default function Concepts({ onSelect }) {
           </p>
         </div>
 
-        <div className="projects-filters">
-          {conceptGroups.map((g) => (
-            <button
-              key={g.id}
-              className={`filter-pill ${g.id === groupId ? "active" : ""}`}
-              aria-pressed={g.id === groupId}
-              onClick={() => selectGroup(g)}
-            >
-              <span>{g.title}</span>
-            </button>
-          ))}
-        </div>
+        <FilterRow
+          options={conceptGroups.map((g) => g.title)}
+          active={group.title}
+          onSelect={(title) => selectGroup(conceptGroups.find((g) => g.title === title))}
+        />
 
+        <div ref={layoutRef}>
         <div className="concepts-layout fade-in-up" ref={bodyRef}>
           <div className="concepts-list">
             {group.items.map((i) => (
@@ -86,6 +83,7 @@ export default function Concepts({ onSelect }) {
               </div>
             )}
           </div>
+        </div>
         </div>
       </div>
     </section>

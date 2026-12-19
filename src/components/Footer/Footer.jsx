@@ -4,7 +4,7 @@ export default function Footer() {
       <div className="container footer-inner">
         <div className="footer-text">
           Diseñado y desarrollado por{" "}
-          <span>Nicolás Domínguez</span> — 2026
+          <span>Nicolás Domínguez</span> — {new Date().getFullYear()}
         </div>
         <div className="footer-text">
           <span>React</span> + <span>Vite</span> + <span>CSS</span>

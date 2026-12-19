@@ -7,7 +7,7 @@ export default function Education() {
 
   return (
     <section className="section" id="education">
-      <div className="section-bg-num">07</div>
+      <div className="section-bg-num">06</div>
       <div className="container">
         <div className="section-header fade-in-up" ref={ref}>
           <span className="section-num">06 — educación</span>
