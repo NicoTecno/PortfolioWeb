@@ -1,5 +1,9 @@
 import AnimatedTerminal from "../shared/AnimatedTerminal";
 import { useScrollReveal } from "../../hooks/useScrollReveal";
+import { projects } from "../../data/projects";
+import { techGroups } from "../../data/techStack";
+
+const techCount = techGroups.reduce((total, g) => total + g.items.length, 0);
 
 export default function About() {
   const ref = useScrollReveal();
@@ -42,9 +46,9 @@ export default function About() {
             </RevealParagraph>
 
             <div className="about-stats">
-              <StatCard num="15+" label="Repos en GitHub" delay={0.25} />
+              <StatCard num={projects.length} label="Proyectos" delay={0.25} />
               <StatCard num="4+" label="Años programando" delay={0.3} />
-              <StatCard num="20+" label="Tecnologías" delay={0.35} />
+              <StatCard num={techCount} label="Tecnologías y herramientas" delay={0.35} />
               <StatCard num="B1" label="Inglés" delay={0.4} />
             </div>
           </div>

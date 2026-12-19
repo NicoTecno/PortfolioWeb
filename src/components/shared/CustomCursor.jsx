@@ -133,7 +133,7 @@ export default function CustomCursor() {
 
   return (
     <>
-      <div ref={curRef} style={{
+      <div ref={curRef} className="diamond-cursor" style={{
         position: "fixed", top: 0, left: 0,
         pointerEvents: "none", zIndex: 9999,
         width: 12, height: 12,

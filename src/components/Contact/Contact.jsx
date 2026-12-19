@@ -39,12 +39,12 @@ export default function Contact() {
 
   return (
     <section className="section" id="contact" style={{ background: "var(--bg-secondary)" }}>
-      <div className="section-bg-num">06</div>
+      <div className="section-bg-num">08</div>
       <div className="container">
         <div className="contact-inner">
           {/* Left */}
           <div className="fade-in-up" ref={ref}>
-            <span className="section-num">05 — contacto</span>
+            <span className="section-num">07 — contacto</span>
             <h2 className="contact-tagline">
               ¿Trabajamos <span>juntos</span>?
             </h2>

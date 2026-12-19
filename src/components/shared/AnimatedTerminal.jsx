@@ -11,6 +11,13 @@ const LINES = [
     ],
   },
   {
+    cmd: "ls labs/",
+    output: [
+      { key: "devops", value: "Docker ✓ · Kubernetes en curso" },
+      { key: "observabilidad", value: "Prometheus · Grafana · Datadog" },
+    ],
+  },
+  {
     cmd: "echo $STATUS",
     output: [{ key: "disponibilidad", value: "Abierto a oportunidades ✓" }],
   },

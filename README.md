@@ -1,16 +1,25 @@
-# React + Vite
+# Portfolio — Nicolás Domínguez
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React + Vite + CSS. Misma identidad visual que PortfolioWeb, con más contenido.
 
-Currently, two official plugins are available:
+```bash
+npm install
+npm run dev     # desarrollo
+npm run build   # producción (dist/)
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Dónde editar
 
-## React Compiler
+| Qué | Archivo |
+|---|---|
+| Proyectos y filtros | `src/data/projects.js` |
+| Laboratorios | `src/data/labs.js` |
+| Arquitecturas y conceptos | `src/data/concepts.js` |
+| Tecnologías y educación | `src/data/techStack.js` |
+| Capturas | `public/media/<id-del-proyecto>/` |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Para sumar una captura: copiá la imagen en `public/media/<id>/` y agregá `{ src, caption }` en el
+campo `images` del proyecto. La primera imagen es la portada de la tarjeta.
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+El despliegue a GitHub Pages usa `base: '/PortfolioWeb/'` (`vite.config.js`). Si se publica en un
+repositorio con otro nombre, hay que cambiarlo.
